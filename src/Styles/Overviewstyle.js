@@ -62,12 +62,6 @@ heading1:{
     marginLeft:"40px",
 
 },
-text:{
-  paddingLeft:"20px",
-  
-},
-text1:{
-  paddingLeft:"20px",
-  textAlign:"center",
-},
+
+
 };

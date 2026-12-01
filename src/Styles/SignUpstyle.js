@@ -133,5 +133,8 @@ export const SignUpstyle = {
     textDecoration: "none",
     fontWeight: "500",
   },
+  box2: {
+  width: "50%",
+},
 
 };
