@@ -36,7 +36,8 @@ const Overviewbox = () => {
                     />
                 </Link>
 
-                <Smallbox style={Overviewstyle.text1} title="Change Password" description="Update your account security." />
+                <Smallbox style={{textAlign:"center"}} title="Change Password"
+                 description="Update your account security." />
 
             </div>
 

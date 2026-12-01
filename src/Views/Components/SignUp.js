@@ -1,8 +1,67 @@
-import React from "react";
-import { Link } from "react-router-dom";
+
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { SignUpstyle } from "../../Styles/SignUpstyle";
 
 const SignUp = () => {
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [agree, setAgree] = useState(false);
+  const [message, setMessage] = useState("");
+
+  const navigate = useNavigate();
+
+  function handleSignup() {
+    if (
+      firstName.trim() === "" ||
+      lastName.trim() === "" ||
+      email.trim() === "" ||
+      password === "" ||
+      confirmPassword === ""
+    ) {
+      alert("Please fill in all fields.");
+      return;
+    }
+
+   if (!email.includes("@") || !email.includes(".")) {
+  alert("Please enter a valid email address.");
+  return;
+}
+
+    if (password.length < 8) {
+      alert("Password must contain at least 8 characters.");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      alert("Passwords do not match.");
+      return;
+    }
+
+    if (!agree) {
+      alert("Please agree to the Terms.");
+      return;
+    }
+
+    const user = {
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      email: email.trim(),
+      password: password.trim()
+    };
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    alert("Account created successfully!");
+
+    navigate("/login", {
+      state: { email: email.trim() }
+    });
+  }
+
   return (
     <div style={SignUpstyle.body}>
       <div style={SignUpstyle.container}>
@@ -15,9 +74,7 @@ const SignUp = () => {
           Sign up to access the practice dashboard.
         </p>
 
-       
         <div style={SignUpstyle.box1}>
-
           <div style={SignUpstyle.box2}>
             <label style={SignUpstyle.label}>
               First name:
@@ -27,6 +84,11 @@ const SignUp = () => {
               type="text"
               placeholder="Enter First Name"
               style={SignUpstyle.input}
+              value={firstName}
+              className="inputbox"
+              onChange={(e) =>
+                setFirstName(e.target.value)
+              }
             />
           </div>
 
@@ -39,13 +101,15 @@ const SignUp = () => {
               type="text"
               placeholder="Enter Last Name"
               style={SignUpstyle.input}
+              value={lastName}
+              onChange={(e) =>
+                setLastName(e.target.value)
+              }
             />
           </div>
-
         </div>
 
         <div style={SignUpstyle.box3}>
-
           <label style={SignUpstyle.label}>
             Email Address:
           </label>
@@ -54,13 +118,14 @@ const SignUp = () => {
             type="email"
             placeholder="Enter your email address"
             style={SignUpstyle.mailbox}
+            value={email}
+            onChange={(e) =>
+              setEmail(e.target.value)
+            }
           />
-
         </div>
 
-
         <div style={SignUpstyle.box1}>
-
           <div style={SignUpstyle.box2}>
             <label style={SignUpstyle.label}>
               Password:
@@ -70,6 +135,10 @@ const SignUp = () => {
               type="password"
               placeholder="Enter Password"
               style={SignUpstyle.input}
+              value={password}
+              onChange={(e) =>
+                setPassword(e.target.value)
+              }
             />
           </div>
 
@@ -82,23 +151,28 @@ const SignUp = () => {
               type="password"
               placeholder="Confirm Password"
               style={SignUpstyle.input}
+              value={confirmPassword}
+              onChange={(e) =>
+                setConfirmPassword(e.target.value)
+              }
             />
           </div>
-
         </div>
 
         <p style={SignUpstyle.passwordInfo}>
           Use at least 8 characters, with
           <br />
-          letter & number
+          letter &amp; number
         </p>
 
         <div style={SignUpstyle.terms}>
-
           <input
             type="checkbox"
             id="terms"
-            defaultChecked
+            checked={agree}
+            onChange={(e) =>
+              setAgree(e.target.checked)
+            }
             style={SignUpstyle.checkbox}
           />
 
@@ -108,23 +182,27 @@ const SignUp = () => {
           >
             I agree to the Terms
           </label>
-
         </div>
 
-   
         <button
           type="button"
           style={SignUpstyle.button}
+          onClick={handleSignup}
         >
           Create Account
         </button>
 
-        {/* Sign In */}
+        {message !== "" && (
+          <p style={{ fontSize: "13px" }}>
+            {message}
+          </p>
+        )}
+
         <div style={SignUpstyle.signInContainer}>
           Already have account?{" "}
 
           <Link
-            to="/"
+            to="/login"
             style={SignUpstyle.signInLink}
           >
             Sign in
@@ -134,6 +212,6 @@ const SignUp = () => {
       </div>
     </div>
   );
-}
+};
 
 export default SignUp;

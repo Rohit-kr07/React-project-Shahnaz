@@ -7,7 +7,7 @@ container: {
   boxShadow: "0 5px 10px #4ECDC440",
   borderRadius: "20px",
   backgroundColor: "#fbfbff",
-  marginBottom: "30px",
+  marginBottom: "20px",
 marginLeft:"25px",
    
 
@@ -21,7 +21,7 @@ template: {
 para: {
  marginTop: "-10px",
   fontSize: "14px",
-  maxWidth:"315px",
+  maxWidth:"245px",
   paddingLeft:"30px",
 }
 

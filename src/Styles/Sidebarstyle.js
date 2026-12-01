@@ -13,6 +13,7 @@ export const Sidebarstyle = {
         display: "flex",
         flexDirection: "row",
         alignItems: "center",
+        gap:"5px",
     },
 
     smalldiv1: {
@@ -28,12 +29,15 @@ export const Sidebarstyle = {
         fontWeight: "bold",
         marginLeft: "15px",
         marginTop: "10px",
+       
     },
 
     para: {
         display: "flex",
         flexDirection: "column",
         marginLeft: "10px",
+        marginTop:"15px",
+    
     },
 
     demo: {
@@ -43,7 +47,7 @@ export const Sidebarstyle = {
     },
 
     gmail: {
-        fontSize: "10px",
+        fontSize: "13px",
         fontWeight: "bold",
         margin: "3px 0px 0px 0px",
     },
@@ -52,7 +56,7 @@ export const Sidebarstyle = {
         color: "#4ECDC4",
         width: "250px",
         border: "1px solid #4ECDC4",
-        marginTop: "10px",
+        marginTop: "20px",
     },
 
     heading: {
@@ -86,7 +90,7 @@ export const Sidebarstyle = {
       marginLeft:"40px",
     },
 acc:{
-    marginTop:"90px",
+    marginTop:"75px",
     fontSize:"small",
     fontWeight:"bold",      
     marginLeft:"15px",

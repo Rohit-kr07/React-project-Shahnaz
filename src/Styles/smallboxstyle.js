@@ -20,4 +20,5 @@ export const Smallboxstyle = {
         backgroundColor: "#0a2463",
      
     },
+   
 };
