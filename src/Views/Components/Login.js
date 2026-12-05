@@ -10,10 +10,26 @@ function Login() {
 
   const navigate = useNavigate();
 
-  function handleLogin() {
+  function handleLogin(e) {
+
+    e.preventDefault();
 
     if (email === "" || password === "") {
       alert("Please fill in all fields.");
+      return;
+    }
+
+    const emailpattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailpattern.test(email)) {
+      alert("Enter valid email address.");
+      return;
+    }
+
+    const passwordpattern = /^.{6,}$/;
+
+    if (!passwordpattern.test(password)) {
+      alert("Password must be at least 6 characters long.");
       return;
     }
 
@@ -28,6 +44,7 @@ function Login() {
       email.trim() === savedUser.email &&
       password === savedUser.password
     ) {
+      alert("Login successful!");
       navigate("/Overviewpage");
     }
     else {
@@ -95,7 +112,7 @@ function Login() {
           </div>
 
           <button
-            type="submit"
+            type="button"
             style={Loginstyle.btn}
             onClick={handleLogin}
           >

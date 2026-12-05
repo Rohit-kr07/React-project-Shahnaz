@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { SignUpstyle } from "../../Styles/SignUpstyle";
 
 const SignUp = () => {
+
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -14,7 +15,10 @@ const SignUp = () => {
 
   const navigate = useNavigate();
 
-  function handleSignup() {
+  function handleSignup(e) {
+
+    e.preventDefault();
+
     if (
       firstName.trim() === "" ||
       lastName.trim() === "" ||
@@ -26,13 +30,29 @@ const SignUp = () => {
       return;
     }
 
-   if (!email.includes("@") || !email.includes(".")) {
-  alert("Please enter a valid email address.");
-  return;
-}
+    const namepattern = /^[a-zA-Z]+(?:\s[a-zA-Z]+)*$/;
 
-    if (password.length < 8) {
-      alert("Password must contain at least 8 characters.");
+    if (!namepattern.test(firstName.trim())) {
+      alert("Enter valid first name.");
+      return;
+    }
+
+    if (!namepattern.test(lastName.trim())) {
+      alert("Enter valid last name.");
+      return;
+    }
+
+    const emailpattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailpattern.test(email.trim())) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+
+    const passwordpattern = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
+
+    if (!passwordpattern.test(password)) {
+      alert("Password must contain at least 8 characters, one letter and one number.");
       return;
     }
 
@@ -63,6 +83,7 @@ const SignUp = () => {
   }
 
   return (
+
     <div style={SignUpstyle.body}>
       <div style={SignUpstyle.container}>
 
@@ -75,6 +96,7 @@ const SignUp = () => {
         </p>
 
         <div style={SignUpstyle.box1}>
+
           <div style={SignUpstyle.box2}>
             <label style={SignUpstyle.label}>
               First name:
@@ -107,6 +129,7 @@ const SignUp = () => {
               }
             />
           </div>
+
         </div>
 
         <div style={SignUpstyle.box3}>
@@ -126,6 +149,7 @@ const SignUp = () => {
         </div>
 
         <div style={SignUpstyle.box1}>
+
           <div style={SignUpstyle.box2}>
             <label style={SignUpstyle.label}>
               Password:
@@ -157,6 +181,7 @@ const SignUp = () => {
               }
             />
           </div>
+
         </div>
 
         <p style={SignUpstyle.passwordInfo}>
@@ -166,6 +191,7 @@ const SignUp = () => {
         </p>
 
         <div style={SignUpstyle.terms}>
+
           <input
             type="checkbox"
             id="terms"
@@ -182,6 +208,7 @@ const SignUp = () => {
           >
             I agree to the Terms
           </label>
+
         </div>
 
         <button
