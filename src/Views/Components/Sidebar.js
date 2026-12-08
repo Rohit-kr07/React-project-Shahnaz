@@ -1,26 +1,54 @@
-import React from "react";
+
+import React, { useState, useEffect } from "react";
 import { Sidebarstyle } from "../../Styles/Sidebarstyle";
 import Sidebarbtn from "./Sidebarbutton";
 import { Link } from "react-router-dom";
 
 const Sidebar = () => {
+
+    const [user, setUser] = useState(
+        JSON.parse(localStorage.getItem("user")) || {}
+    );
+
+    useEffect(() => {
+
+        const updateUser = () => {
+            const savedUser = JSON.parse(localStorage.getItem("user")) || {};
+            setUser(savedUser);
+        };
+
+        window.addEventListener("storage", updateUser);
+
+        return () => {
+            window.removeEventListener("storage", updateUser);
+        };
+
+    }, []);
+
+    const fullname = user.fullname ||
+        `${user.firstName || ""} ${user.lastName || ""}`.trim() ||
+        "Demo User";
+
+    const email = user.email || "demouser@gmail.com";
+
     return (
         <div style={Sidebarstyle.box}>
             <div>
                 <div style={Sidebarstyle.smalldiv}>
                     <div style={Sidebarstyle.smalldiv1}>
                         <h4 style={{ margin: "0px" }}>
-                            DU
+                            {fullname.charAt(0).toUpperCase()}
+                            {fullname.split(" ")[1]?.charAt(0).toUpperCase() || ""}
                         </h4>
                     </div>
 
                     <div style={Sidebarstyle.para}>
                         <p style={Sidebarstyle.demo}>
-                            Demo User
+                            {fullname}
                         </p>
 
                         <p style={Sidebarstyle.gmail}>
-                            demouser@gmail.com
+                            {email}
                         </p>
                     </div>
                 </div>

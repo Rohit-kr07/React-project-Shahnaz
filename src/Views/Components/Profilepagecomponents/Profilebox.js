@@ -92,9 +92,14 @@ const Profilebox = () => {
 
         localStorage.setItem("user", JSON.stringify(user1));
 
+        // Update name and email in sidebar
+        window.dispatchEvent(new Event("storage"));
+
         console.log(user1);
 
         alert("Profile settings changed successfully!");
+
+        handleCancel();
     };
 
     const handleCancel = () => {
