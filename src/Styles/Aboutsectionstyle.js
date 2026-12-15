@@ -3,8 +3,10 @@ export const Aboutsectionstyle = {
         marginTop: "60px",
         marginLeft: "67px",
 
+
     },
     heading: {
+      
         marginLeft:"490px",
     },
 

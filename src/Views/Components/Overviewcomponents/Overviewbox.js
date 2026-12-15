@@ -26,8 +26,8 @@ const Overviewbox = () => {
                         textDecoration: "none",
                         color: "inherit",
                         display: "block",
-                          textAlign:"center",
-                       
+                        textAlign: "center",
+
                     }}
                 >
                     <Smallbox
@@ -36,8 +36,21 @@ const Overviewbox = () => {
                     />
                 </Link>
 
-                <Smallbox style={{textAlign:"center"}} title="Change Password"
-                 description="Update your account security." />
+
+                <Link
+                    to="/securitypage"
+                    style={{
+                        textDecoration: "none",
+                        color: "inherit",
+                        display: "block",
+                        textAlign: "center",
+
+                    }}
+                >
+                 
+                <Smallbox style={{ textAlign: "center" }} title="Change Password"
+                    description="Update your account security." />
+                </Link>
 
             </div>
 
